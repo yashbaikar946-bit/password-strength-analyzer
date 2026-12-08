@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Strength Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡</span>
+            <h2>SecureCheck</h2>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="tag">CYBERSECURITY TOOL</span>
+
+                <h1>
+                    Password Strength
+                    <span>Analyzer</span>
+                </h1>
+
+                <p>
+                    Analyze your password security and identify
+                    weaknesses using our password analysis engine.
+                </p>
+
+            </div>
+
+            <div class="analyzer-card">
+
+                <div class="card-heading">
+                    <h2>Analyze Your Password</h2>
+
+                    <p>
+                        Enter a password to evaluate its strength.
+                    </p>
+                </div>
+
+                {% if error %}
+                    <div class="error-message">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <form action="/analyze" method="POST">
+
+                    <label for="password">
+                        Enter Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        maxlength="4096"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        required
+                    >
+
+                    <button type="submit">
+                        Analyze Password
+                    </button>
+
+                </form>
+
+                <div class="privacy-note">
+                    <span>🔒</span>
+                    Your password is not stored or logged by this application.
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="features" id="about">
+
+            <div class="section-heading">
+                <span class="tag">FEATURES</span>
+
+                <h2>What We Analyze</h2>
+
+                <p>
+                    Multiple security checks to evaluate password quality.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <h3>01. Length Analysis</h3>
+                    <p>Checks password length and character count.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>02. Character Variety</h3>
+                    <p>Checks uppercase, lowercase, numbers and symbols.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>03. Common Passwords</h3>
+                    <p>Identifies passwords found in the common password list.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>04. Pattern Detection</h3>
+                    <p>Detects repeated and predictable character sequences.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            SecureCheck | Password Strength Analyzer
+        </p>
+
+        <p>
+            Educational Cybersecurity Project
+        </p>
+    </footer>
+
+</body>
+</html>

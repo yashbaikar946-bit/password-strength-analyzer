@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Results | SecureCheck</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡</span>
+            <h2>SecureCheck</h2>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#about">About</a>
+        </nav>
+    </header>
+
+
+    <main class="results-container">
+
+        <section class="results-header">
+
+            <span class="tag">SECURITY ANALYSIS REPORT</span>
+
+            <h1>Password Analysis Results</h1>
+
+            <p>
+                Your password analysis has been completed.
+                Review the security assessment below.
+            </p>
+
+        </section>
+
+
+        <!-- Overall Score -->
+
+        <section class="score-card">
+
+            <div class="score-content">
+
+                <p class="score-label">OVERALL STRENGTH SCORE</p>
+
+                <div class="score-number">
+                    {{ result.score }}<span>/100</span>
+                </div>
+
+                <h2 class="strength-status
+                    {{ result.strength|lower }}">
+                    {{ result.strength }}
+                </h2>
+
+                <p class="score-description">
+                    This score is based on the configured
+                    password analysis checks.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Security Checks -->
+
+        <section class="result-section">
+
+            <div class="section-heading">
+                <span class="tag">ANALYSIS DETAILS</span>
+
+                <h2>Security Check Results</h2>
+
+                <p>
+                    Review each password security condition.
+                </p>
+            </div>
+
+
+            <div class="checks-grid">
+
+                {% set check_labels = {
+                    'length': 'Minimum Password Length',
+                    'uppercase': 'Uppercase Letters',
+                    'lowercase': 'Lowercase Letters',
+                    'digits': 'Numeric Digits',
+                    'special_chars': 'Special Characters',
+                    'common_password': 'Common Password Detection',
+                    'patterns': 'Predictable Pattern Detection'
+                } %}
+
+
+                {% for key, passed in result.checks.items() %}
+
+                    <div class="check-card">
+
+                        <div class="check-info">
+
+                            <h3>
+                                {{ check_labels[key] }}
+                            </h3>
+
+                            <p>
+                                {% if passed %}
+                                    Requirement satisfied
+                                {% else %}
+                                    Improvement recommended
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+                        <span class="check-status
+                            {{ 'passed' if passed else 'failed' }}">
+
+                            {{ 'PASS' if passed else 'FAIL' }}
+
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Suggestions -->
+
+        <section class="suggestions-section">
+
+            <span class="tag">RECOMMENDATIONS</span>
+
+            <h2>Improvement Suggestions</h2>
+
+            <ul class="suggestion-list">
+
+                {% for suggestion in result.suggestions %}
+
+                    <li>
+                        <span>→</span>
+                        {{ suggestion }}
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </section>
+
+
+        <!-- Navigation -->
+
+        <div class="result-actions">
+
+            <a href="/" class="back-button">
+                Analyze Another Password
+            </a>
+
+        </div>
+
+
+        <p class="disclaimer">
+            This result is an educational heuristic assessment,
+            not a guarantee of password security.
+        </p>
+
+    </main>
+
+
+    <footer>
+        <p>SecureCheck | Password Strength Analyzer</p>
+        <p>Educational Cybersecurity Project</p>
+    </footer>
+
+</body>
+</html>

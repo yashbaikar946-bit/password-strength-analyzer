@@ -1,0 +1,836 @@
+
+/* =====================================
+   SECURECHECK - PASSWORD ANALYZER
+   Main Stylesheet
+===================================== */
+
+
+/* 1. Global Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #080d18;
+    --surface: #111a2b;
+    --surface-light: #18243a;
+    --primary: #00e5a0;
+    --secondary: #00b8ff;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #26354b;
+    --danger: #ff5c70;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+
+/* 2. Navigation Bar */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0c1423;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo h2 {
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    font-size: 27px;
+    color: var(--primary);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--primary);
+}
+
+
+/* 3. Hero Section */
+
+.hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--primary);
+    background: rgba(0, 229, 160, 0.09);
+    border: 1px solid rgba(0, 229, 160, 0.25);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero-content p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 480px;
+}
+
+
+/* 4. Analyzer Card */
+
+.analyzer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+.card-heading h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.card-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.analyzer-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.analyzer-card label {
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.analyzer-card input {
+    width: 100%;
+    padding: 15px;
+    background: #091221;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    outline: none;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.analyzer-card input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 229, 160, 0.12);
+}
+
+.analyzer-card button {
+    padding: 15px;
+    background: var(--primary);
+    color: #06130f;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.analyzer-card button:hover {
+    background: #00c98d;
+    transform: translateY(-2px);
+}
+
+.privacy-note {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* 5. Error Message */
+
+.error-message {
+    padding: 12px;
+    margin-bottom: 20px;
+    color: var(--danger);
+    background: rgba(255, 92, 112, 0.1);
+    border: 1px solid rgba(255, 92, 112, 0.3);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+
+/* 6. Features Section */
+
+.features {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 30px 90px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* 7. Footer */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #0c1423;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* 8. Responsive Design */
+
+@media (max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 60px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .hero {
+        padding: 45px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .analyzer-card {
+        padding: 22px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        padding: 40px 20px;
+    }
+}
+
+
+
+/* =====================================
+   9. PASSWORD ANALYSIS RESULT PAGE
+===================================== */
+
+.results-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 30px 80px;
+}
+
+
+/* Results Header */
+
+.results-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.results-header h1 {
+    font-size: 38px;
+    margin: 18px 0 10px;
+}
+
+.results-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* Score Card */
+
+.score-card {
+    max-width: 600px;
+    margin: 0 auto 65px;
+    padding: 40px 25px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.score-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.score-number {
+    font-size: 75px;
+    font-weight: bold;
+    color: var(--primary);
+    line-height: 1.4;
+    margin: 10px 0;
+}
+
+.score-number span {
+    color: var(--muted);
+    font-size: 25px;
+}
+
+.strength-status {
+    display: inline-block;
+    padding: 7px 25px;
+    border-radius: 30px;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.strength-status.weak {
+    color: #ff5c70;
+    background: rgba(255, 92, 112, 0.12);
+}
+
+.strength-status.fair {
+    color: #ffbd4a;
+    background: rgba(255, 189, 74, 0.12);
+}
+
+.strength-status.good {
+    color: #55baff;
+    background: rgba(85, 186, 255, 0.12);
+}
+
+.strength-status.strong {
+    color: var(--primary);
+    background: rgba(0, 229, 160, 0.12);
+}
+
+.score-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+
+/* Security Check Section */
+
+.result-section {
+    margin-bottom: 65px;
+}
+
+.result-section .section-heading {
+    margin-bottom: 30px;
+}
+
+.checks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.check-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.check-card:hover {
+    border-color: var(--primary);
+}
+
+.check-info h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.check-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.check-status {
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.check-status.passed {
+    color: var(--primary);
+    background: rgba(0, 229, 160, 0.12);
+}
+
+.check-status.failed {
+    color: var(--danger);
+    background: rgba(255, 92, 112, 0.12);
+}
+
+
+/* Suggestions Section */
+
+.suggestions-section {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+.suggestions-section h2 {
+    font-size: 25px;
+    margin: 15px 0 20px;
+}
+
+.suggestion-list {
+    list-style: none;
+}
+
+.suggestion-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.suggestion-list li:last-child {
+    border-bottom: none;
+}
+
+.suggestion-list li span {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+
+/* Back Button */
+
+.result-actions {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--primary);
+    color: #06130f;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #00c98d;
+    transform: translateY(-2px);
+}
+
+
+/* Disclaimer */
+
+.disclaimer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+
+/* Responsive Result Page */
+
+@media (max-width: 650px) {
+
+    .results-container {
+        padding: 40px 18px 60px;
+    }
+
+    .results-header h1 {
+        font-size: 29px;
+    }
+
+    .score-number {
+        font-size: 60px;
+    }
+
+    .checks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .check-card {
+        padding: 17px;
+    }
+
+    .suggestions-section {
+        padding: 22px;
+    }
+}
+
+
+/* =====================================
+   10. PROFESSIONAL UI ENHANCEMENTS
+===================================== */
+
+/* Background Enhancement */
+
+body {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 229, 160, 0.07), transparent 30%),
+        radial-gradient(circle at 85% 70%, rgba(0, 184, 255, 0.07), transparent 30%),
+        var(--background);
+}
+
+
+/* Navigation Enhancement */
+
+.navbar {
+    position: relative;
+    background: rgba(12, 20, 35, 0.92);
+    backdrop-filter: blur(12px);
+}
+
+.logo-icon {
+    filter: drop-shadow(0 0 8px rgba(0, 229, 160, 0.6));
+}
+
+.navbar nav a {
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.navbar nav a:hover {
+    background: rgba(0, 229, 160, 0.08);
+}
+
+
+/* Hero Heading Enhancement */
+
+.hero-content h1 {
+    letter-spacing: -1.5px;
+}
+
+.hero-content h1 span {
+    text-shadow: 0 0 25px rgba(0, 229, 160, 0.2);
+}
+
+
+/* Analyzer Card Enhancement */
+
+.analyzer-card {
+    background: linear-gradient(
+        145deg,
+        rgba(24, 36, 58, 0.95),
+        rgba(12, 20, 35, 0.98)
+    );
+
+    border: 1px solid rgba(0, 229, 160, 0.18);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(0, 229, 160, 0.04);
+
+    transition: 0.3s ease;
+}
+
+.analyzer-card:hover {
+    border-color: rgba(0, 229, 160, 0.4);
+    transform: translateY(-3px);
+}
+
+
+/* Password Input Enhancement */
+
+.analyzer-card input {
+    min-height: 52px;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.analyzer-card input::placeholder {
+    color: #64748b;
+    letter-spacing: 0;
+}
+
+.analyzer-card input:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(0, 229, 160, 0.08),
+        0 0 18px rgba(0, 229, 160, 0.12);
+}
+
+
+/* Analyze Button Enhancement */
+
+.analyzer-card button {
+    min-height: 52px;
+    letter-spacing: 0.5px;
+
+    background: linear-gradient(
+        100deg,
+        #00e5a0,
+        #00c98d
+    );
+
+    box-shadow: 0 5px 20px rgba(0, 229, 160, 0.12);
+}
+
+.analyzer-card button:hover {
+    box-shadow: 0 8px 25px rgba(0, 229, 160, 0.25);
+}
+
+
+/* Privacy Note Enhancement */
+
+.privacy-note {
+    line-height: 1.8;
+}
+
+
+/* Feature Cards Enhancement */
+
+.feature-card {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        var(--surface),
+        #0d1728
+    );
+
+    transition: all 0.3s ease;
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--primary),
+        transparent
+    );
+
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    border-color: rgba(0, 229, 160, 0.45);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+
+    transform: translateY(-6px);
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-card h3 {
+    line-height: 1.5;
+}
+
+
+/* Section Heading Enhancement */
+
+.section-heading h2 {
+    letter-spacing: -0.5px;
+}
+
+
+/* Result Cards Enhancement */
+
+.score-card,
+.check-card,
+.suggestions-section {
+    background: linear-gradient(
+        145deg,
+        rgba(24, 36, 58, 0.95),
+        rgba(17, 26, 43, 0.98)
+    );
+}
+
+.score-card {
+    border-color: rgba(0, 229, 160, 0.2);
+}
+
+.score-number {
+    text-shadow: 0 0 25px rgba(0, 229, 160, 0.18);
+}
+
+.check-card:hover {
+    background: var(--surface-light);
+    transform: translateY(-2px);
+}
+
+
+/* Smooth Scrolling */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Mobile Improvements */
+
+@media (max-width: 550px) {
+
+    .hero-content h1 {
+        letter-spacing: -0.8px;
+    }
+
+    .analyzer-card {
+        border-radius: 14px;
+    }
+
+    .feature-card {
+        padding: 22px;
+    }
+
+    .navbar nav {
+        gap: 10px;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
